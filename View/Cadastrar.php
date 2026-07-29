@@ -1,8 +1,9 @@
 <?php
     namespace Projeto\ti23t\View;
+    include('cabecalho.php');
     require_once('../Model/Clinica.php');
     require_once('../Control/ClinicaControl.php');
-    use  Projeto\ti23t\Model\Clinica;
+    use  Projeto\ti23t\Model\Animal;
     use  Projeto\ti23t\Control\Control;
 ?>
 <!DOCTYPE html>
@@ -29,7 +30,10 @@
         <input type="text" name="raca" id="raca"/><br><br>
         
         <label>Peso: </label>
-        <input type="float" name="peso" id="peso"/><br><br>
+        <input type="text" name="peso" id="peso"/><br><br>
+        
+        <label>Sexo: </label>
+        <input type="text" name="sexo" id="sexo"/><br><br>
 
         <label>Cor: </label>
         <input type="text" name="cor" id="cor"/><br><br>
@@ -48,10 +52,11 @@
                 $tutor           = $_POST['tutor'];
                 $raca            = $_POST['raca'];
                 $peso            = $_POST['peso'];
+                $sexo            = $_POST['sexo'];
                 $cor             = $_POST['cor'];
                 $idade           = $_POST['idade'];
                 //Passando no objeto Cliente
-                $animal = new Animal($codigo, $nome, $tutor, $raca, $peso, $cor, $idade);
+                $animal = new Animal($codigo, $nome, $tutor, $raca, $peso, $sexo, $cor, $idade);
                 //A sessão pode ser utilizada para trasferir dados de uma tela para a outra 
                 //trasnferindo o objeto todo
                 $_SESSION['animal']  = $animal;

@@ -1,13 +1,13 @@
 <?php
     namespace Projeto\ti23t\Control;//conectar os arquivos
-    require_once('../Model/Cliente.php');//acessar o conteudo do arquivo
-    use Projeto\ti23t\Model\Clinica;//acessar e indicar a classe e seus metodos
+    require_once('../Model/Clinica.php');//acessar o conteudo do arquivo
+    use Projeto\ti23t\Model\Animal;//acessar e indicar a classe e seus metodos
 
     class Control{
         private Animal $animal;
 
-        public function __construct(Clinica $animal){
-            $this->animal = $animal;//cadastrar cliente
+        public function __construct(Animal $animal){
+            $this->animal = $animal;//cadastrar animal
         }//fim do contrutor
 
         //consultar
@@ -18,44 +18,64 @@
                    "<br>Tutor:"               .$this->animal->tutor.
                    "<br>Raça:"                .$this->animal->raca.
                    "<br>Peso:"                .$this->animal->peso.
+                   "<br>Sexo:"                .$this->animal->sexo.
                    "<br>Cor:"                 .$this->animal->cor.
                    "<br>Idade :"              .$this->animal->idade;
         }//fim do método
 
         public function atualizarNome(string $nome):string
         {
-            $this->cliente->nome = $nome;
+            $this->animal->nome = $nome;
             return  "$nome, atualizado com sucesso!";
         }// fim do nome
 
-         public function atualizarEndereco(string $endereco):string
+         public function atualizarTutor(string $tutor):string
         {
-        
-            $this->cliente->endereco = $endereco;
-            return "$endereco, atualizado com sucesso!";
-        }//fim do endereço
+            $this->animal->tutor = $tutor;
+            return "tutor, atualizado com sucesso!";
+        }//fim do tutor
 
-          public function atualizarTelefone(string $telefone):string
+          public function atualizarRaca(string $raca):string
         {
-            $this->cliente->telefone = $telefone;
-            return "$telefone, atualizado com sucesso!";  
-        }//fim do telefone
+            $this->animal->raca = $raca;
+            return "$raca, atualizada com sucesso!";  
+        }//fim da raça
 
-        
-          public function atualizarData(string $data):string
+          public function atualizarPeso(string $Peso):string
         {
-                $this->cliente->data = $data;
-                return "Data De Nascimento, atualizado com sucesso!";
+            $this->animal->peso = $peso;
+            return "$peso, atualizado com sucesso!";  
+        }//fim da peso
+
+          public function atualizarSexo(string $sexo):string
+        {
+            $this->animal->sexo = $sexo;
+            return "$sexo, atualizado com sucesso!";  
+        }//fim da sexo
+
+           public function atualizarCor(string $cor):string
+        {
+            $this->animal->cor = $cor;
+            return "$cor, atualizada com sucesso!";  
+        }//fim da cor
+
+          public function atualizarIdade(string $data):string
+        {
+                $this->animal->data = $data;
+                return "Idade, atualizada com sucesso!";
         }//fim do Data
 
         public function excluir():int
         {
-            $cod = $this->cliente->codigo; 
-            $this->cliente->codigo            = 0;
-            $this->cliente->nome              = "";
-            $this->cliente->telefone          = "";
-            $this->cliente->endereco          = "";
-            $this->cliente->dataDeNascimento  = "";
+            $cod = $this->animal->codigo; 
+            $this->animal->codigo           = 0;
+            $this->animal->nome             = "";
+            $this->animal->tutor            = "";
+            $this->animal->raca             = "";
+            $this->animal->peso             = "";
+            $this->animal->sexo             = "";
+            $this->animal->cor              = "";
+            $this->animal->idade            = "";
             return 1;
         }// fim do excluir
 
