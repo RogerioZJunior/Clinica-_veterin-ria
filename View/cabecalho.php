@@ -31,6 +31,11 @@
             <li><a class="dropdown-item" href="../View/Consultar.php">Consultar Animal</a></li>
             <li><a class="dropdown-item" href="../View/Atualizar.php">Atualizar Animal</a></li>
             <li><a class="dropdown-item" href="../View/Excluir.php">Excluir Animal</a></li>
+             <li><hr class="dropdown-divider"></li>
+             <li><a class="dropdown-item" href="../View/CadastrarVeterinario.php">Cadastrar Veterinário</a></li>
+             <li><a class="dropdown-item" href="../View/ConsultarVeterinario.php">Consultar Veterinário</a></li>
+             <li><a class="dropdown-item" href="../View/AtualizarVeterinario.php">Atualizar Veterinário</a></li>
+             <li><a class="dropdown-item" href="../View/ExcluirVeterinario.php">Excluir Veterinário</a></li>
           </ul>
         </li>
         <li class="nav-item">
@@ -40,6 +45,8 @@
     </div>
   </div>
 </nav>
+
+
 
 </body>
 </html>

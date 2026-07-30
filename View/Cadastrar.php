@@ -65,6 +65,7 @@
             ?> 
         </button>
     </form>
+    <br>
     <?php 
         if(isset($_POST{'codigo'}))
         {
@@ -76,6 +77,7 @@
         }
         
     ?>
+    <br>
     <a href="../index.php"><button>Voltar</button></a>
 </body>
 </html>

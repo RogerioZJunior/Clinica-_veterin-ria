@@ -1,0 +1,75 @@
+<?php
+    namespace Projeto\ti23t\Control;//conectar os arquivos
+    require_once('../Model/Veterinario.php');//acessar o conteudo do arquivo
+    use Projeto\ti23t\Model\Veterinario;//acessar e indicar a classe e seus metodos
+
+    class Control{
+        private Veterinario $veterinario;
+
+        public function __construct(Veterinario $veterinario){
+            $this->veterinario = $veterinario;//cadastrar veterinario
+        }//fim do contrutor
+
+        //consultar
+        public function consultarVeterinario(): string
+        {
+            return "código: "                 .$this->veterinario->codigo.
+                   "<br>Nome:"                .$this->veterinario->nome.
+                   "<br>Telefone:"            .$this->veterinario->telefone.
+                   "<br>Crmv:"                .$this->veterinario->crmv.
+                   "<br>Endereço:"            .$this->veterinario->endereco.
+                   "<br>salário:"             .$this->veterinario->salario.
+                   "<br>Email:"               .$this->veterinario->email;
+        }//fim do método
+
+        public function atualizarNome(string $nome):string
+        {
+            $this->veterinario->nome = $nome;
+            return  "$nome, atualizado com sucesso!";
+        }// fim do nome
+
+         public function atualizarTelefone(string $telefone):string
+        {
+            $this->veterinario->Telefone = $telefone;
+            return "telefone, atualizado com sucesso!";
+        }//fim do tutor
+
+          public function atualizarCrmv(string $crmv):string
+        {
+            $this->veterinario->crmv = $crmv;
+            return "$crmv, atualizada com sucesso!";  
+        }//fim da raça
+
+          public function atualizarEndereco(string $endereco):string
+        {
+            $this->veterinario->endereco = $endereco;
+            return "$endereco, atualizado com sucesso!";  
+        }//fim da peso
+
+          public function atualizarSalario(string $salario):string
+        {
+            $this->veterinario->salario = $salario;
+            return "$salario, atualizado com sucesso!";  
+        }//fim da sexo
+
+          public function atualizarEmail(string $email):string
+        {
+                $this->veterinario->email = $email;
+                return "email, atualizada com sucesso!";
+        }//fim do Data
+
+        public function excluir():int
+        {
+            $cod = $this->veterinario->codigo; 
+            $this->veterinario->codigo             = 0;
+            $this->veterinario->nome               = "";
+            $this->veterinario->telefone           = "";
+            $this->veterinario->crmv               = "";
+            $this->veterinario->endereco           = "";
+            $this->veterinario->salario            = "";
+            $this->veterinario->email              = "";
+            return 1;
+        }// fim do excluir
+
+    }//fim da classe Control
+?>
